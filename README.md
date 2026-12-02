@@ -72,23 +72,23 @@ SQL_Case_Studies/
 │
 ├── 01-ecommerce-sales/
 │   ├── README.md
-│   └── E-COMMERCE_SOLVED.sql
+│   └── E-COMMERCE_SQL.sql
 │
 ├── 02-finance-banking/
 │   ├── README.md
-│   └── FINANCE_SOLVED.sql
+│   └── FINANCE_SQL.sql
 │
 ├── 03-healthcare-hospital/
 │   ├── README.md
-│   └── HEALTHCARE_SOLVED.sql
+│   └── HEALTHCARE_SQL.sql
 │
 ├── 04-hr-employee-analysis/
 │   ├── README.md
-│   └── HR_ANALYSIS_SOLVED.sql
+│   └── HR_ANALYSIS_SQL.sql
 │
 └── 05-retail-supermarket/
     ├── README.md
-    └── RETAIL_SOLVED.sql
+    └── RETAIL_SQL.sql
 ```
 
 ---
