@@ -315,7 +315,7 @@ LIMIT 5;
 
 ## 📁 Files
 
-- [`HEALTHCARE_SOLVED.sql`](./HEALTHCARE_SOLVED.sql): table creation, data generation and all 10 queries
+- [`HEALTHCARE_SQL.sql`](./HEALTHCARE_SQL.sql): table creation, data generation and all 10 queries
 
 ## 🛠️ Tools Used
 
