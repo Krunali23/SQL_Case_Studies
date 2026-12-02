@@ -34,10 +34,10 @@ Table: `hospital_patients` (1,000 rows, generated with a recursive CTE so the wh
 Requires **MySQL 8.0 or higher** (for `WITH RECURSIVE`).
 
 ```bash
-mysql -u root -p < HEALTHCARE_SOLVED.sql
+mysql -u root -p < HEALTHCARE_SQL.sql
 ```
 
-Or open `HEALTHCARE_SOLVED.sql` in MySQL Workbench and click Execute. Then verify:
+Or open `HEALTHCARE_SQL.sql` in MySQL Workbench and click Execute. Then verify:
 
 ```sql
 USE healthcare_task;
