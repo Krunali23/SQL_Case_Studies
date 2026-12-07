@@ -1,0 +1,324 @@
+# 👥 Employee / HR Analysis
+
+![MySQL](https://img.shields.io/badge/Database-MySQL%208.0%2B-orange)
+![Records](https://img.shields.io/badge/Records-1%2C000-lightgrey)
+![Questions](https://img.shields.io/badge/Questions-10-blue)
+
+> Salary, department and experience analysis of 1,000 employee records using core SQL.
+
+## 📌 Business Problem
+
+An HR team wants to analyse its workforce: how salaries are distributed, which departments pay the most on average, and who the highest-paid employees are.
+
+## 🗂️ Dataset
+
+Table: `employees` (1,000 rows, generated with a recursive CTE so the whole project is reproducible).
+
+| Column | Type | Description |
+|---|---|---|
+| Employee_ID | INT (PK) | Unique employee number |
+| Employee_Name | VARCHAR(100) | Employee name |
+| Department | VARCHAR(50) | Department (8 departments) |
+| Job_Role | VARCHAR(50) | Job title matching the department |
+| Salary | DECIMAL(12,2) | Salary in INR (45,000 to 180,000) |
+| Experience | INT | Years of experience (1 to 13) |
+| Gender | VARCHAR(20) | Male or Female |
+| City | VARCHAR(50) | Employee city (10 cities) |
+
+> ℹ️ **Data note:** Salary, department and experience are assigned by separate repeating cycles, so they are not linked the way real HR data would be. For example, the highest salaries in this dataset belong to employees with only 1 year of experience.
+
+## 🧠 Skills Demonstrated
+
+`SELECT` · `WHERE` · `AND / OR` · `IN` · `ORDER BY` · `LIMIT` · Aggregate functions (`SUM`, `AVG`, `MAX`, `MIN`) · `GROUP BY` · `HAVING` on `AVG()` · Column aliases · Recursive CTE (data generation)
+
+## 🚀 How to Run
+
+Requires **MySQL 8.0 or higher** (for `WITH RECURSIVE`).
+
+```bash
+mysql -u root -p < HR_ANALYSIS_SQL.sql
+```
+
+Or open `HR_ANALYSIS_SQL.sql` in MySQL Workbench and click Execute. Then verify:
+
+```sql
+USE hr_task;
+SELECT COUNT(*) AS Total_Records FROM employees;   -- expected: 1000
+```
+
+---
+
+## ❓ Questions and Solutions
+
+### Q1. View all employees
+
+**Business question:** Show every record in the table.
+
+```sql
+SELECT * FROM employees;
+```
+
+**Output**
+
+*1,000 rows returned. First 3 shown:*
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | Experience | Gender | City |
+|---|---|---|---|---|---|---|---|
+| 1 | Employee_1 | IT | Software Developer | 45,000 | 4 | Male | Mumbai |
+| 2 | Employee_2 | HR | HR Executive | 55,000 | 7 | Female | Pune |
+| 3 | Employee_3 | Finance | Financial Analyst | 65,000 | 10 | Male | Delhi |
+
+**Insight:** The table holds 1,000 employees across 8 departments, 8 job roles and 10 cities.
+
+---
+
+### Q2. High earners
+
+**Business question:** Which employees earn more than ₹100,000?
+
+```sql
+SELECT *
+FROM employees
+WHERE Salary > 100000;
+```
+
+**Output**
+
+*400 rows returned. First 3 shown:*
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | Experience | Gender | City |
+|---|---|---|---|---|---|---|---|
+| 7 | Employee_7 | Data Analytics | Data Analyst | 110,000 | 7 | Male | Kolkata |
+| 8 | Employee_8 | Management | Project Manager | 125,000 | 10 | Female | Ahmedabad |
+| 9 | Employee_9 | IT | Software Developer | 145,000 | 13 | Male | Nagpur |
+
+**Insight:** 400 employees (40%) earn above ₹100,000, spread evenly across all 8 departments (50 each).
+
+---
+
+### Q3. Experienced IT employees
+
+**Business question:** Which IT employees have more than 5 years of experience?
+
+```sql
+SELECT *
+FROM employees
+WHERE Department = 'IT'
+  AND Experience > 5;
+```
+
+**Output**
+
+*75 rows returned. First 3 shown:*
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | Experience | Gender | City |
+|---|---|---|---|---|---|---|---|
+| 9 | Employee_9 | IT | Software Developer | 145,000 | 13 | Male | Nagpur |
+| 17 | Employee_17 | IT | Software Developer | 110,000 | 7 | Male | Kolkata |
+| 33 | Employee_33 | IT | Software Developer | 65,000 | 10 | Male | Delhi |
+
+**Insight:** 75 of the 125 IT employees (60%) have more than 5 years of experience.
+
+---
+
+### Q4. Finance and Marketing employees
+
+**Business question:** Which employees work in Finance or Marketing?
+
+```sql
+SELECT *
+FROM employees
+WHERE Department = 'Finance'
+   OR Department = 'Marketing';
+```
+
+**Output**
+
+*250 rows returned. First 3 shown:*
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | Experience | Gender | City |
+|---|---|---|---|---|---|---|---|
+| 3 | Employee_3 | Finance | Financial Analyst | 65,000 | 10 | Male | Delhi |
+| 5 | Employee_5 | Marketing | Marketing Executive | 85,000 | 1 | Male | Hyderabad |
+| 11 | Employee_11 | Finance | Financial Analyst | 45,000 | 4 | Male | Mumbai |
+
+**Insight:** 250 employees (25%) work in these two departments, 125 each.
+
+---
+
+### Q5. Employees in three cities
+
+**Business question:** Show employees from Mumbai, Pune or Bangalore.
+
+```sql
+SELECT *
+FROM employees
+WHERE City IN ('Mumbai', 'Pune', 'Bangalore');
+```
+
+**Output**
+
+*300 rows returned. First 3 shown:*
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | Experience | Gender | City |
+|---|---|---|---|---|---|---|---|
+| 1 | Employee_1 | IT | Software Developer | 45,000 | 4 | Male | Mumbai |
+| 2 | Employee_2 | HR | HR Executive | 55,000 | 7 | Female | Pune |
+| 4 | Employee_4 | Sales | Sales Executive | 75,000 | 13 | Female | Bangalore |
+
+**Insight:** 300 employees (30%) are based in these three cities.
+
+---
+
+### Q6. Top 10 highest salaries
+
+**Business question:** Who are the 10 employees with the highest salary?
+
+```sql
+SELECT *
+FROM employees
+ORDER BY Salary DESC
+LIMIT 10;
+```
+
+**Output**
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | Experience | Gender | City |
+|---|---|---|---|---|---|---|---|
+| 10 | Employee_10 | HR | HR Executive | 180,000 | 1 | Female | Nashik |
+| 20 | Employee_20 | Sales | Sales Executive | 180,000 | 1 | Female | Nashik |
+| 30 | Employee_30 | Operations | Operations Manager | 180,000 | 1 | Female | Nashik |
+| 40 | Employee_40 | Management | Project Manager | 180,000 | 1 | Female | Nashik |
+| 50 | Employee_50 | HR | HR Executive | 180,000 | 1 | Female | Nashik |
+| 60 | Employee_60 | Sales | Sales Executive | 180,000 | 1 | Female | Nashik |
+| 70 | Employee_70 | Operations | Operations Manager | 180,000 | 1 | Female | Nashik |
+| 80 | Employee_80 | Management | Project Manager | 180,000 | 1 | Female | Nashik |
+| 90 | Employee_90 | HR | HR Executive | 180,000 | 1 | Female | Nashik |
+| 100 | Employee_100 | Sales | Sales Executive | 180,000 | 1 | Female | Nashik |
+
+**Insight:** All 10 earn ₹180,000, the highest salary in the dataset, and all sit in HR, Sales, Operations or Management.
+
+> **Note:** 100 employees share the top salary of ₹180,000, so which 10 rows MySQL returns is not guaranteed. Adding a tie-breaker (for example `ORDER BY Salary DESC, Employee_ID`) makes the result repeatable.
+
+---
+
+### Q7. Overall salary statistics
+
+**Business question:** What are the total, average, maximum and minimum salaries?
+
+```sql
+SELECT SUM(Salary) AS Total_Salary   FROM employees;
+SELECT AVG(Salary) AS Average_Salary FROM employees;
+SELECT MAX(Salary) AS Maximum_Salary FROM employees;
+SELECT MIN(Salary) AS Minimum_Salary FROM employees;
+```
+
+**Output**
+
+| Total_Salary | Average_Salary | Maximum_Salary | Minimum_Salary |
+|---|---|---|---|
+| 98,000,000 | 98,000 | 180,000 | 45,000 |
+
+**Insight:** The total salary bill is ₹98 million (₹9.8 crore), averaging ₹98,000 per employee. The highest salary is 4 times the lowest (₹180,000 vs ₹45,000).
+
+> **Note:** The four queries are combined into one result table here for readability.
+
+---
+
+### Q8. Average salary by department
+
+**Business question:** What is the average salary in each department?
+
+```sql
+SELECT Department, AVG(Salary) AS Average_Salary
+FROM employees
+GROUP BY Department;
+```
+
+**Output**
+
+| Department | Average_Salary |
+|---|---|
+| HR | 106,000 |
+| Sales | 106,000 |
+| Operations | 106,000 |
+| Management | 106,000 |
+| IT | 90,000 |
+| Finance | 90,000 |
+| Marketing | 90,000 |
+| Data Analytics | 90,000 |
+
+**Insight:** Departments fall into two clear tiers: HR, Sales, Operations and Management average ₹106,000, while IT, Finance, Marketing and Data Analytics average ₹90,000, a gap of ₹16,000.
+
+---
+
+### Q9. Departments with average salary above ₹90,000
+
+**Business question:** Which departments have an average salary above ₹90,000?
+
+```sql
+SELECT Department, AVG(Salary) AS Average_Salary
+FROM employees
+GROUP BY Department
+HAVING AVG(Salary) > 90000;
+```
+
+**Output**
+
+| Department | Average_Salary |
+|---|---|
+| HR | 106,000 |
+| Sales | 106,000 |
+| Operations | 106,000 |
+| Management | 106,000 |
+
+**Insight:** Four departments average above ₹90,000. IT, Finance, Marketing and Data Analytics sit at exactly ₹90,000, so the strict `>` excludes them.
+
+> **Note:** Using `>=` instead of `>` would return all 8 departments.
+
+---
+
+### Q10. Top 5 highest-paid employees
+
+**Business question:** Show the 5 highest-paid employees with ID, name, department, role, salary and city.
+
+```sql
+SELECT Employee_ID, Employee_Name, Department,
+       Job_Role, Salary, City
+FROM employees
+ORDER BY Salary DESC
+LIMIT 5;
+```
+
+**Output**
+
+| Employee_ID | Employee_Name | Department | Job_Role | Salary | City |
+|---|---|---|---|---|---|
+| 10 | Employee_10 | HR | HR Executive | 180,000 | Nashik |
+| 20 | Employee_20 | Sales | Sales Executive | 180,000 | Nashik |
+| 30 | Employee_30 | Operations | Operations Manager | 180,000 | Nashik |
+| 40 | Employee_40 | Management | Project Manager | 180,000 | Nashik |
+| 50 | Employee_50 | HR | HR Executive | 180,000 | Nashik |
+
+**Insight:** The five highest-paid employees all earn ₹180,000 and are based in Nashik, across HR, Sales, Operations and Management.
+
+> **Note:** As in Q6, 100 employees tie for the top salary, so the exact 5 rows returned may vary. Add `Employee_ID` as a tie-breaker in `ORDER BY` for a repeatable result.
+
+---
+
+## 💡 Key Takeaways
+
+- The total salary bill is ₹98 million, an average of ₹98,000 per employee.
+- Departments split into two pay tiers: ₹106,000 (HR, Sales, Operations, Management) and ₹90,000 (the other four).
+- 40% of employees earn above ₹100,000, spread evenly across all departments.
+- Q9 uses a strict `>`, so departments averaging exactly ₹90,000 are excluded.
+
+## 📁 Files
+
+- [`HR_ANALYSIS_SQL.sql`](./HR_ANALYSIS_SQL.sql): table creation, data generation and all 10 queries
+
+## 🛠️ Tools Used
+
+MySQL 8 (MySQL Workbench)
+
+[← Back to all case studies](../README.md)
