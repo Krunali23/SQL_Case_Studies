@@ -148,7 +148,7 @@ LIMIT 10;
 --     d) Minimum Price
 
 --     a) Total Quantity
-SELECT COUNT(Quantity) AS Total_Quantity FROM ecommerce_sales;
+SELECT SUM(Quantity) AS Total_Quantity FROM ecommerce_sales;
 
 --     b) Average Price
 SELECT AVG(Price) AS Average_Price FROM ecommerce_sales;
